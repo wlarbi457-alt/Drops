@@ -84,7 +84,9 @@ nav button.on{color:var(--neon)}
 .ov.on .sheet{transform:none}
 .sheet .x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px;line-height:1}
 .sheet .ph{border-radius:0}
-.sheet .ph.im{aspect-ratio:auto;display:block;background:#112519}
+.ph.im{aspect-ratio:auto;display:block}
+.ph.im img{width:100%;height:auto;display:block;object-fit:contain}
+.sheet .ph.im{background:#112519}
 .sheet .ph.im img{width:100%;height:auto;max-height:62vh;object-fit:contain;display:block;margin:0 auto}
 .sheet .mi{padding:18px 20px 0}
 .sheet .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -128,7 +130,7 @@ nav{z-index:6}
   <!-- Modifie ici tes produits. Pour une photo : remplace l'emoji par <img src="produit1.jpg" alt=""> -->
   <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-prices2="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph"><img src="IMG_2992.jpeg" alt=""></div>
-   <div class="inf"><b>Produit 1</b><small>Cliquer pour avoir plus d'informations</small></div>
+   <div class="inf"><b>V.V.S 💎</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
   <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-prices2="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🍃</div>
@@ -215,6 +217,7 @@ document.querySelectorAll('nav button').forEach(function(b){b.onclick=function()
 document.querySelectorAll('nav button,.page').forEach(function(e){e.classList.remove('on')});
 b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');window.scrollTo(0,0)}});
 
+document.querySelectorAll('.item .ph').forEach(function(p){if(p.querySelector('img'))p.classList.add('im')});
 var ov=document.getElementById('ov');
 function closeP(){ov.classList.remove('on');document.body.style.overflow=''}
 document.querySelectorAll('.item').forEach(function(it){it.onclick=function(){
