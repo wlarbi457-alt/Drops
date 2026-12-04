@@ -87,6 +87,7 @@ nav button.on{color:var(--neon)}
 .ph.im{aspect-ratio:auto;display:block}
 .ph.im img{width:100%;height:auto;display:block;object-fit:contain}
 .sheet .ph.im{background:#112519}
+.sheet .ph video{width:100%;height:auto;max-height:62vh;display:block;margin:0 auto;background:#000}
 .sheet .ph.im img{width:100%;height:auto;max-height:62vh;object-fit:contain;display:block;margin:0 auto}
 .sheet .mi{padding:18px 20px 0}
 .sheet .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -128,8 +129,7 @@ nav{z-index:6}
  <div class="card">
   <p class="eyebrow">MENU</p>
   <!-- Modifie ici tes produits. Pour une photo : remplace l'emoji par <img src="produit1.jpg" alt=""> -->
-  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-prices2="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
-   <div class="item" data-video="-2351974648150053253.mov" data-prices="..." data-prices2="..." data-desc="...">
+  <div class="item" data-video="-2351974648150053253.mov" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-prices2="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph"><img src="IMG_2992.jpeg" alt=""></div>
    <div class="inf"><b>V.V.S 💎</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
@@ -220,10 +220,14 @@ b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');w
 
 document.querySelectorAll('.item .ph').forEach(function(p){if(p.querySelector('img'))p.classList.add('im')});
 var ov=document.getElementById('ov');
-function closeP(){ov.classList.remove('on');document.body.style.overflow=''}
+function closeP(){ov.classList.remove('on');document.body.style.overflow='';var m=document.getElementById('mph');if(m.querySelector('video'))m.innerHTML=''}
 document.querySelectorAll('.item').forEach(function(it){it.onclick=function(){
 document.getElementById('mph').innerHTML=it.querySelector('.ph').innerHTML;
 document.getElementById('mph').className='ph'+(it.querySelector('.ph img')?' im':'');
+if(it.dataset.video){var mp=document.getElementById('mph'),v=document.createElement('video'),im=it.querySelector('.ph img');
+v.src=it.dataset.video;v.controls=true;v.loop=true;v.muted=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.preload='metadata';
+if(im)v.poster=im.getAttribute('src');
+mp.innerHTML='';mp.className='ph im';mp.appendChild(v);var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}
 document.getElementById('mn').textContent=it.querySelector('b').textContent;
 var mt=document.getElementById('mt');mt.innerHTML='';
 [['🚚',it.dataset.prices],['📍',it.dataset.prices2]].forEach(function(c){if(!c[1])return;
