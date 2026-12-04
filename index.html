@@ -38,11 +38,16 @@ h1 span{color:var(--neon);text-shadow:0 0 18px #7dff2b88}
 @keyframes r{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin,.lg,.lg::before,.fl,.shine{animation:none}}
 .page{display:none}.page.on{display:block}
-.item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.ph{width:64px;height:64px;border-radius:16px;background:#12301f;display:grid;place-items:center;font-size:28px;flex:none}
-.item b{display:block;font-size:16px}.item small{color:var(--mut)}
-.price{margin-left:auto;color:var(--neon);font-weight:800}
+.item{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;margin-top:16px;border:1px solid var(--line);border-radius:22px;background:#0a1510;overflow:hidden}
+.item:active{transform:scale(.98)}
+.item:first-of-type{margin-top:12px}
+.ph{width:100%;aspect-ratio:16/10;background:#12301f;display:grid;place-items:center;font-size:56px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.item .inf{padding:14px 16px 16px}
+.item .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.item b{display:block;font-size:17px}
+.item small{display:block;margin-top:6px;color:var(--neon);font-size:13px;line-height:1.4}
+.price{flex:none;color:var(--neon);font-weight:800;font-size:18px}
 .btn{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:16px;background:var(--neon);color:#04210e;font-weight:800;text-decoration:none;font-size:16px}
 .news p{color:var(--mut);margin-top:6px;font-size:14px;line-height:1.4}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#08130eee;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
@@ -69,6 +74,17 @@ nav button.on{color:var(--neon)}
 .ct b{display:block;font-size:18px}.ct small{color:var(--mut);font-size:13px}
 .ct .go{margin-left:auto;color:var(--mut);font-size:22px}
 .copy{margin:4px 16px 8px;text-align:center;color:var(--mut);font-size:11px;line-height:1.4}
+.ov{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.ov.on{opacity:1;visibility:visible}
+.sheet{position:relative;width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#0a1510;border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;transform:translateY(60px);transition:transform .3s ease;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.ov.on .sheet{transform:none}
+.sheet .x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px;line-height:1}
+.sheet .ph{border-radius:0}
+.sheet .mi{padding:18px 20px 0}
+.sheet .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet .row b{font-size:21px}
+.sheet .price{font-size:22px}
+.sheet p{margin-top:12px;color:var(--mut);font-size:15px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -89,10 +105,59 @@ nav button.on{color:var(--neon)}
 <section id="menu" class="page">
  <div class="card">
   <p class="eyebrow">MENU</p>
-  <!-- Modifie ici tes produits -->
-  <div class="item"><div class="ph">🌿</div><div><b>Produit 1</b><small>Description courte</small></div><div class="price">00€</div></div>
-  <div class="item"><div class="ph">🍃</div><div><b>Produit 2</b><small>Description courte</small></div><div class="price">00€</div></div>
-  <div class="item"><div class="ph">🔥</div><div><b>Produit 3</b><small>Description courte</small></div><div class="price">00€</div></div>
+  <!-- Modifie ici tes produits. Pour une photo : remplace l'emoji par <img src="produit1.jpg" alt=""> -->
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🌿</div>
+   <div class="inf"><b>Produit 1</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🍃</div>
+   <div class="inf"><b>Produit 2</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🔥</div>
+   <div class="inf"><b>Produit 3</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">💨</div>
+   <div class="inf"><b>Produit 4</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🌱</div>
+   <div class="inf"><b>Produit 5</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🍀</div>
+   <div class="inf"><b>Produit 6</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">⚡</div>
+   <div class="inf"><b>Produit 7</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">💎</div>
+   <div class="inf"><b>Produit 8</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🌴</div>
+   <div class="inf"><b>Produit 9</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🍯</div>
+   <div class="inf"><b>Produit 10</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🧪</div>
+   <div class="inf"><b>Produit 11</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">🎁</div>
+   <div class="inf"><b>Produit 12</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
+  <div class="item" data-price="00€" data-desc="Description du produit.">
+   <div class="ph">⭐</div>
+   <div class="inf"><b>Produit 13</b><small>Cliquer pour avoir plus d'informations</small></div>
+  </div>
   <a class="btn" href="https://t.me/secretaire_good75">Commander sur Telegram</a>
  </div>
 </section>
@@ -113,6 +178,7 @@ nav button.on{color:var(--neon)}
 </section>
 
 <div class="splash ld" id="ld"><div class="sp-logo"><div class="sp-img"></div></div><p class="sp-tag">PARIS 🗼 - FRANCE</p><div class="sp-bar"><i></i></div></div>
+<div class="ov" id="ov"><div class="sheet"><button class="x" id="mx" aria-label="Fermer">✕</button><div class="ph" id="mph"></div><div class="mi"><div class="row"><b id="mn"></b><div class="price" id="mp"></div></div><p id="md"></p></div></div></div>
 <nav>
  <button class="on" data-p="home"><span>🏠</span>Accueil</button>
  <button data-p="menu"><span>🔥</span>Menu</button>
@@ -126,6 +192,18 @@ ld.addEventListener('animationend',function(e){if(e.target===ld)ld.classList.rem
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){if(b.classList.contains('on'))return;if(b.dataset.p!=='home')showLd();
 document.querySelectorAll('nav button,.page').forEach(function(e){e.classList.remove('on')});
 b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');window.scrollTo(0,0)}});
+
+var ov=document.getElementById('ov');
+function closeP(){ov.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('.item').forEach(function(it){it.onclick=function(){
+document.getElementById('mph').innerHTML=it.querySelector('.ph').innerHTML;
+document.getElementById('mn').textContent=it.querySelector('b').textContent;
+document.getElementById('mp').textContent=it.dataset.price;
+document.getElementById('md').textContent=it.dataset.desc;
+ov.classList.add('on');document.body.style.overflow='hidden';ov.querySelector('.sheet').scrollTop=0}});
+document.getElementById('mx').onclick=closeP;
+ov.addEventListener('click',function(e){if(e.target===ov)closeP()});
+document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',closeP)});
 </script>
 </body>
 </html>
