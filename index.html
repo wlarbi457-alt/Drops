@@ -85,6 +85,10 @@ nav button.on{color:var(--neon)}
 .sheet .row b{font-size:21px}
 .sheet .price{font-size:22px}
 .sheet p{margin-top:12px;color:var(--mut);font-size:15px;line-height:1.5}
+.tiers{margin-top:16px;display:grid;gap:8px}
+.tier{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#0d1d15;font-size:16px}
+.tier span{color:var(--txt);font-weight:600}
+.tier b{color:var(--neon);font-weight:800;font-size:18px}
 </style>
 </head>
 <body>
@@ -106,55 +110,55 @@ nav button.on{color:var(--neon)}
  <div class="card">
   <p class="eyebrow">MENU</p>
   <!-- Modifie ici tes produits. Pour une photo : remplace l'emoji par <img src="produit1.jpg" alt=""> -->
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🌿</div>
    <div class="inf"><b>Produit 1</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🍃</div>
    <div class="inf"><b>Produit 2</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🔥</div>
    <div class="inf"><b>Produit 3</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">💨</div>
    <div class="inf"><b>Produit 4</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🌱</div>
    <div class="inf"><b>Produit 5</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🍀</div>
    <div class="inf"><b>Produit 6</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">⚡</div>
    <div class="inf"><b>Produit 7</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">💎</div>
    <div class="inf"><b>Produit 8</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🌴</div>
    <div class="inf"><b>Produit 9</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🍯</div>
    <div class="inf"><b>Produit 10</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🧪</div>
    <div class="inf"><b>Produit 11</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">🎁</div>
    <div class="inf"><b>Produit 12</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
-  <div class="item" data-price="00€" data-desc="Description du produit.">
+  <div class="item" data-prices="1g|00€;5g|00€;10g|00€;28g|00€" data-desc="Description du produit.">
    <div class="ph">⭐</div>
    <div class="inf"><b>Produit 13</b><small>Cliquer pour avoir plus d'informations</small></div>
   </div>
@@ -178,7 +182,7 @@ nav button.on{color:var(--neon)}
 </section>
 
 <div class="splash ld" id="ld"><div class="sp-logo"><div class="sp-img"></div></div><p class="sp-tag">PARIS 🗼 - FRANCE</p><div class="sp-bar"><i></i></div></div>
-<div class="ov" id="ov"><div class="sheet"><button class="x" id="mx" aria-label="Fermer">✕</button><div class="ph" id="mph"></div><div class="mi"><div class="row"><b id="mn"></b><div class="price" id="mp"></div></div><p id="md"></p></div></div></div>
+<div class="ov" id="ov"><div class="sheet"><button class="x" id="mx" aria-label="Fermer">✕</button><div class="ph" id="mph"></div><div class="mi"><div class="row"><b id="mn"></b></div><p id="md"></p><div class="tiers" id="mt"></div></div></div></div>
 <nav>
  <button class="on" data-p="home"><span>🏠</span>Accueil</button>
  <button data-p="menu"><span>🔥</span>Menu</button>
@@ -198,7 +202,12 @@ function closeP(){ov.classList.remove('on');document.body.style.overflow=''}
 document.querySelectorAll('.item').forEach(function(it){it.onclick=function(){
 document.getElementById('mph').innerHTML=it.querySelector('.ph').innerHTML;
 document.getElementById('mn').textContent=it.querySelector('b').textContent;
-document.getElementById('mp').textContent=it.dataset.price;
+var mt=document.getElementById('mt');mt.innerHTML='';
+(it.dataset.prices||'').split(';').forEach(function(x){var a=x.split('|');if(a.length<2)return;
+var d=document.createElement('div');d.className='tier';
+var l=document.createElement('span');l.textContent=a[0].trim();
+var v=document.createElement('b');v.textContent=a[1].trim();
+d.appendChild(l);d.appendChild(v);mt.appendChild(d)});
 document.getElementById('md').textContent=it.dataset.desc;
 ov.classList.add('on');document.body.style.overflow='hidden';ov.querySelector('.sheet').scrollTop=0}});
 document.getElementById('mx').onclick=closeP;
