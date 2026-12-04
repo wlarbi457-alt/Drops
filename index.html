@@ -101,11 +101,12 @@ nav{z-index:6}
 .lt svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 0 4px #7dff2b) drop-shadow(0 0 14px #7dff2b) drop-shadow(0 0 30px #7dff2b);animation:bolt .8s linear forwards}
 @keyframes bolt{0%{opacity:0}5%{opacity:1}11%{opacity:.15}18%{opacity:1}30%{opacity:.45}38%{opacity:.9}100%{opacity:0}}
 @keyframes gl{0%{opacity:0}5%{opacity:1}11%{opacity:.2}18%{opacity:.95}35%{opacity:.35}100%{opacity:0}}
+.splash .lt{position:absolute;z-index:-1;opacity:.75}
 @media(prefers-reduced-motion:reduce){.lt{display:none}}
 </style>
 </head>
 <body>
-<div class="splash"><div class="sp-logo"><div class="sp-img"></div></div><p class="sp-tag">PARIS 🗼 - FRANCE</p><div class="sp-bar"><i></i></div></div>
+<div class="splash"><div class="lt" aria-hidden="true"></div><div class="sp-logo"><div class="sp-img"></div></div><p class="sp-tag">PARIS 🗼 - FRANCE</p><div class="sp-bar"><i></i></div></div>
 <div class="top"><div class="lf"><div class="lg"><div class="fl"><div class="img"></div><div class="shine"></div></div></div><p class="tag">PARIS 🗼 - FRANCE</p></div><div class="info"><div><small>Prise de commande</small><b>24/24</b></div><div><small>Livraison</small><b>14h à 00h</b></div></div></div>
 
 <section id="home" class="page on">
@@ -194,7 +195,7 @@ nav{z-index:6}
  </div>
 </section>
 
-<div class="splash ld" id="ld"><div class="sp-logo"><div class="sp-img"></div></div><p class="sp-tag">PARIS 🗼 - FRANCE</p><div class="sp-bar"><i></i></div></div>
+<div class="splash ld" id="ld"><div class="lt" aria-hidden="true"></div><div class="sp-logo"><div class="sp-img"></div></div><p class="sp-tag">PARIS 🗼 - FRANCE</p><div class="sp-bar"><i></i></div></div>
 <div class="ov" id="ov"><div class="sheet"><button class="x" id="mx" aria-label="Fermer">✕</button><div class="ph" id="mph"></div><div class="mi"><div class="row"><b id="mn"></b></div><p id="md"></p><div class="tiers" id="mt"></div></div></div></div>
 <nav>
  <button class="on" data-p="home"><span>🏠</span>Accueil</button>
@@ -205,7 +206,8 @@ nav{z-index:6}
 <script>
 try{var t=Telegram.WebApp;t.ready();t.expand();t.setHeaderColor('#0b1a14');t.setBackgroundColor('#0b1a14')}catch(e){}
 var ld=document.getElementById('ld');
-function showLd(){ld.classList.remove('show');void ld.offsetWidth;ld.classList.add('show')}
+function showLd(){ld.classList.remove('show');void ld.offsetWidth;ld.classList.add('show');
+if(window.thunder){var c=ld.querySelector('.lt');setTimeout(function(){thunder(c)},150);setTimeout(function(){thunder(c)},1000)}}
 ld.addEventListener('animationend',function(e){if(e.target===ld)ld.classList.remove('show')});
 document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){if(b.classList.contains('on'))return;if(b.dataset.p!=='home')showLd();
 document.querySelectorAll('nav button,.page').forEach(function(e){e.classList.remove('on')});
@@ -238,7 +240,7 @@ if(!lt||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matche
 function r(a,b){return a+Math.random()*(b-a)}
 function path(x,y,ex,ey,jit){var p='M'+x+' '+y,n=Math.max(6,Math.round((ey-y)/38)),dy=(ey-y)/n;
 for(var i=1;i<=n;i++){x+=r(-jit,jit)+(ex-x)/(n-i+1)*.5;y+=dy*r(.7,1.3);p+=' L'+x.toFixed(1)+' '+y.toFixed(1)}return p}
-function bolt(x,w,h){
+function bolt(x,w,h,c){
 var ex=x+r(-.15,.15)*w,ey=h*r(.92,1.05);
 var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
 svg.setAttribute('viewBox','0 0 '+w+' '+h);
@@ -247,15 +249,18 @@ var main=path(x,-10,ex,ey,28);
 line(main,5,'#7dff2b',.9);line(main,2,'#eaffd0',1);
 for(var k=0;k<3;k++){var bx=x+(ex-x)*r(.15,.7),by=ey*r(.15,.65),d=path(bx,by,bx+r(-.4,.4)*w,by+r(.2,.4)*h,22);
 line(d,3,'#7dff2b',.75);line(d,1.2,'#eaffd0',.9)}
-lt.appendChild(svg);setTimeout(function(){svg.remove()},900)}
-function strike(){
+c.appendChild(svg);setTimeout(function(){svg.remove()},900)}
+function strike(c){c=c||lt;
 var w=innerWidth,h=innerHeight,x=r(.1,.9)*w;
-var g=document.createElement('div');g.className='gl';g.style.setProperty('--x',(x/w*100)+'%');lt.appendChild(g);
-bolt(x,w,h);
-if(Math.random()<.7)bolt((x/w<.5?r(.6,.92):r(.08,.4))*w,w,h);
+var g=document.createElement('div');g.className='gl';g.style.setProperty('--x',(x/w*100)+'%');c.appendChild(g);
+bolt(x,w,h,c);
+if(Math.random()<.7)bolt((x/w<.5?r(.6,.92):r(.08,.4))*w,w,h,c);
 setTimeout(function(){g.remove()},900)}
 function loop(){strike();if(Math.random()<.35)setTimeout(strike,r(180,320));setTimeout(loop,r(2800,6500))}
-setTimeout(loop,3300)})();
+setTimeout(loop,3300);
+window.thunder=strike;
+var sp=document.querySelector('.splash:not(.ld) .lt');
+if(sp){[200,1000,1900].forEach(function(t){setTimeout(function(){strike(sp)},t)})}})();
 </script>
 </body>
 </html>
